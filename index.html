@@ -34,7 +34,7 @@ h1 span{color:var(--soft)}
 .card{position:absolute;left:0;top:calc(50% - 10em);height:20em;width:24em;border-radius:1em;background:var(--card);border:1px solid var(--line);overflow:hidden;will-change:transform}
 .mono .card{display:grid;grid-template-rows:1fr 3.7em;width:27em;box-shadow:0 .5em 1.4em -.7em rgba(0,0,0,.18)}
 .view{position:relative;overflow:hidden;background:#fff}
-.view iframe{position:absolute;left:0;top:0;width:304px;height:180px;border:0;transform-origin:0 0;pointer-events:none;opacity:0;transition:opacity .5s ease}.view iframe.ok{opacity:1}
+.view iframe{position:absolute;left:0;top:0;width:320px;height:196px;border:0;transform-origin:0 0;pointer-events:none;opacity:0;transition:opacity .5s ease}.view iframe.ok{opacity:1}
 .name{display:flex;align-items:center;justify-content:space-between;font-size:1.2em;font-weight:620;padding:0 1.1em;border-top:1px solid #eee;background:#fff}.name span{font-weight:450;font-size:.9em;color:#6b6b6b}
 .notion .card{padding:1.6em;display:flex;flex-direction:column}
 .card h2{font-size:1.6em;line-height:1.2;letter-spacing:-.025em;font-weight:650}
@@ -107,7 +107,7 @@ if(only!==0)document.querySelectorAll('iframe').forEach(f=>{f.onload=()=>f.class
 // endless slider: cards wrap around by position, so each live widget loads only once
 const rails=slides.map(s=>({s,cards:[...s.querySelectorAll('.card')],x:0}));
 function size(){rails.forEach(r=>{const em=parseFloat(getComputedStyle(r.s.querySelector('.track')).fontSize);r.step=r.cards[0].offsetWidth+1.1*em;r.lead=r.s.querySelector('.stage').offsetWidth*.09+r.step*.28;
- r.s.querySelectorAll('.view').forEach(v=>{const k=Math.min(v.offsetWidth/304,v.offsetHeight/180),f=v.firstElementChild;f.style.transform=`translate(${(v.offsetWidth-304*k)/2}px,${(v.offsetHeight-180*k)/2}px) scale(${k})`})});place()}
+ r.s.querySelectorAll('.view').forEach(v=>{const k=Math.max(v.offsetWidth/304,v.offsetHeight/180),f=v.firstElementChild;f.style.transform=`translate(${(v.offsetWidth-320*k)/2}px,${(v.offsetHeight-196*k)/2}px) scale(${k})`})});place()}
 function place(){rails.forEach(r=>{const all=r.step*r.cards.length;r.cards.forEach((c,i)=>{const p=((i*r.step-r.x+r.step+r.lead)%all+all)%all-r.step;c.style.transform=`translate3d(${p}px,0,0)`})})}
 let last=0;function run(t){const d=Math.min(t-last,50);last=t;if(!main.matches(':hover')&&!main.querySelector(':focus-visible')){rails[cur].x+=d*.034;place()}requestAnimationFrame(run)}
 addEventListener('resize',size);size();if(!calm)requestAnimationFrame(run);
